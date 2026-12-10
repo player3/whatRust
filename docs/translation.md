@@ -51,3 +51,13 @@ Real provider calls need your valid API credentials. Automated checks use fixtur
 `.github/workflows/macos-installers.yml` automatically builds `.dmg` installers for Apple Silicon and Intel when app changes are pushed to `master` or `codex/**`. It can also be run manually from GitHub Actions. Download `whatRust-macOS-Apple-Silicon` or `whatRust-macOS-Intel` from the completed run's Artifacts section (14-day retention). Each artifact contains a DMG and `SHA256SUMS.txt`; the job verifies the disk image with `hdiutil verify` before upload. This workflow creates build artifacts without publishing a GitHub release.
 
 These builds do not include an Apple Developer signing identity or notarization credentials. macOS may require you to allow opening an unsigned app in System Settings → Privacy & Security. For distribution with normal Gatekeeper trust, configure Apple signing/notarization credentials separately.
+
+### Finding the settings on macOS
+
+Use whatRust's own Settings window (from the macOS menu-bar/tray icon → Settings / Configurações), rather than WhatsApp Web's in-page settings. **Translation / Tradução** is between **Network / Rede** and **Shortcuts / Atalhos**. In a narrow window the sidebar shows icons; the translation icon is the language/translation symbol and its tooltip identifies it. You can widen the window to show labels. To open this settings window directly from Terminal:
+
+```sh
+/Applications/whatRust.app/Contents/MacOS/whatrust --settings
+```
+
+The settings window now opens at a wider default size; the sidebar can scroll in short windows. Compact navigation can be regression-tested with `node tests/settings-navigation-browser.cjs` (Playwright + Chromium).

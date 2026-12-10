@@ -2224,7 +2224,7 @@ fn open_settings_legacy(app: &AppHandle) {
     match WebviewWindowBuilder::new(app, "settings", WebviewUrl::App("index.html".into()))
         .initialization_script(crate::i18n::init_script())
         .title(tr("whatRust — Configurações"))
-        .inner_size(440.0, 680.0)
+        .inner_size(1000.0, 760.0)
         .min_inner_size(440.0, 520.0)
         .decorations(crate::decorations::show(app))
         .resizable(true)
