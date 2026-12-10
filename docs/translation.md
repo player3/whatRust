@@ -61,3 +61,9 @@ Use whatRust's own Settings window: the macOS application menu **whatRust → Se
 ```
 
 The settings window now opens at a wider default size; the sidebar can scroll in short windows. Compact navigation can be regression-tested with `node tests/settings-navigation-browser.cjs` (Playwright + Chromium).
+
+## macOS typography
+
+WhatsApp account views use the macOS system font stack (`-apple-system`, BlinkMacSystemFont, system-ui), matching native San Francisco with system fallback for Chinese and emoji. Chat-list names use semibold (600), while preview text keeps its normal weight. The site's font tokens are overridden without replacing code/monospace runs or icon fonts; dynamic chat rows inherit the same CSS. The injected override runs only on macOS and only at the WhatsApp Web origin. Settings and the lock screen also prioritize the system font stack. Translation previews already use system-ui. Font sizes, zoom and chat layout are retained.
+
+Optional browser regression: `node tests/native-font-browser.cjs`. This checks CSS behavior and preservation of code/icons/emphasis; visual San Francisco rendering still needs validation on macOS.

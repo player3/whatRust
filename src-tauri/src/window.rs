@@ -159,6 +159,11 @@ macro_rules! account_webview {
                 sound_on($app, &$label)
             ))
             .initialization_script(include_str!("../resources/integration.js"))
+            .initialization_script(if cfg!(target_os = "macos") {
+                include_str!("../resources/native-font.js")
+            } else {
+                ""
+            })
             .initialization_script(BRIDGE_JS)
             .initialization_script(include_str!("../resources/translation.js"))
             // Opt-in: block only automatic page chimes, not native OS notifications.
