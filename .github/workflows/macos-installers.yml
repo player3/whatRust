@@ -1,0 +1,70 @@
+name: macOS installers
+
+on:
+  push:
+    branches:
+      - master
+      - 'codex/**'
+    paths:
+      - 'src-tauri/**'
+      - 'settings-ui/**'
+      - '.github/workflows/macos-installers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-installers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: macOS (${{ matrix.arch }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: Apple-Silicon
+            target: aarch64-apple-darwin
+          - arch: Intel
+            target: x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
+        with:
+          targets: ${{ matrix.target }}
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: './src-tauri -> target'
+          key: macos-installer-${{ matrix.target }}
+      - name: Check formatting and target compilation
+        working-directory: src-tauri
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --target ${{ matrix.target }} -- -D warnings
+      - name: Translation JavaScript tests
+        run: node --test src-tauri/resources/translation.test.mjs settings-ui/translation.test.mjs
+      - name: Build DMG (without publishing a release)
+        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5
+        with:
+          args: --target ${{ matrix.target }} --bundles dmg --ci
+      - name: Check disk images and create checksums
+        working-directory: src-tauri/target/${{ matrix.target }}/release/bundle/dmg
+        run: |
+          set -eu
+          for image in *.dmg; do
+            hdiutil verify "$image"
+          done
+          shasum -a 256 *.dmg > SHA256SUMS.txt
+      - name: Upload installer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: whatRust-macOS-${{ matrix.arch }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+            src-tauri/target/${{ matrix.target }}/release/bundle/dmg/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
