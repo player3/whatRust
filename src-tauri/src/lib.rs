@@ -36,6 +36,7 @@ mod settings;
 mod smoke;
 mod sound;
 mod theme;
+mod translation;
 mod tray;
 mod ui_health;
 mod unread;
@@ -240,6 +241,10 @@ pub fn run() {
             commands::zoom_step,
             clipboard::paste_clipboard,
             commands::get_settings,
+            translation::get_translation_settings,
+            translation::set_translation_settings,
+            translation::translation_state,
+            translation::translate_message,
             commands::set_settings,
             commands::open_settings,
             commands::pick_download_dir,

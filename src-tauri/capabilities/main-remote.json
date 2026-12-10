@@ -22,7 +22,9 @@
     "allow-integration-state",
     "allow-report-integration",
     "allow-report-message-signal",
-    "allow-open-app-panel"
+    "allow-open-app-panel",
+    "allow-translation-state",
+    "allow-translate-message"
   ],
   "webviews": [
     "wa-*"

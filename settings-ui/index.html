@@ -10,7 +10,7 @@
   </head>
   <body>
     <header class="app-header"><div><strong>Configurações</strong><span>whatRust</span></div><button id="back-to-chat" type="button" class="secondary back-button" aria-label="Voltar ao WhatsApp" title="Voltar ao WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5 M12 5l-7 7 7 7"/></svg><span>Voltar ao WhatsApp</span></button></header>
-    <div class="settings-layout"><nav class="settings-nav" aria-label="Configurações"><a href="#sec-contas">Contas</a><a href="#sec-notificacoes">Notificações</a><a href="#sec-aparencia">Aparência</a><a href="#sec-seguranca">Segurança</a><a href="#sec-sistema">Inicialização</a><a href="#sec-rede">Rede</a><a href="#sec-atalhos">Atalhos</a><a href="#sec-diagnostico">Diagnóstico</a><a class="nav-about" href="#sec-atualizacoes"><span class="nav-about-text"><span>Sobre o whatRust</span><span class="nav-version" id="nav_version"></span></span></a></nav>
+    <div class="settings-layout"><nav class="settings-nav" aria-label="Configurações"><a href="#sec-contas">Contas</a><a href="#sec-notificacoes">Notificações</a><a href="#sec-aparencia">Aparência</a><a href="#sec-seguranca">Segurança</a><a href="#sec-sistema">Inicialização</a><a href="#sec-rede">Rede</a><a href="#sec-traducao">Tradução</a><a href="#sec-atalhos">Atalhos</a><a href="#sec-diagnostico">Diagnóstico</a><a class="nav-about" href="#sec-atualizacoes"><span class="nav-about-text"><span>Sobre o whatRust</span><span class="nav-version" id="nav_version"></span></span></a></nav>
     <!-- Local preferences use familiar WhatsApp rows: titled
          groups of boxed-list rows, a title + subtitle on the left and the control
          on the right. Element ids are what main.js uses; keep them stable. -->
@@ -89,6 +89,25 @@
         </div>
       </section>
 
+      <section class="group" id="sec-traducao">
+        <h2 class="group-title">Tradução</h2>
+        <p class="group-note">Traduza mensagens recebidas e revise traduções antes de enviar. Somente o texto escolhido é enviado ao provedor ao clicar em traduzir; podem existir custos de API.</p>
+        <div class="boxed-list">
+          <label class="row"><span class="row-text"><span class="row-title">Ativar tradução de conversas</span></span><input id="translation_enabled" type="checkbox" class="switch"></label>
+          <label class="row"><span class="row-text"><span class="row-title">Motor de tradução</span></span><select id="translation_engine"><option value="deepl-free">DeepL API Free</option><option value="deepl-pro">DeepL API Pro</option><option value="volcengine">Volcengine / 火山翻译</option></select></label>
+          <label class="row"><span class="row-text"><span class="row-title">Idioma das mensagens recebidas</span></span><input id="translation_incoming_target" type="text" maxlength="12" aria-label="Idioma das mensagens recebidas"></label>
+          <label class="row"><span class="row-text"><span class="row-title">Idioma para enviar</span></span><input id="translation_outgoing_target" type="text" maxlength="12" aria-label="Idioma para enviar"></label>
+        </div>
+        <p class="group-note">A origem é detectada automaticamente. Use códigos como zh, en, ja, ko, es, fr ou de; a disponibilidade depende do provedor.</p>
+        <div class="boxed-list" id="translation_deepl_fields"><label class="row"><span class="row-text"><span class="row-title">Chave da API DeepL</span></span><input id="translation_deepl_key" type="password" autocomplete="new-password" maxlength="1024"></label></div>
+        <div class="boxed-list" id="translation_volc_fields" hidden>
+          <label class="row"><span class="row-text"><span class="row-title">Volcengine Access Key ID</span></span><input id="translation_access_key" type="password" autocomplete="new-password" maxlength="1024"></label>
+          <label class="row"><span class="row-text"><span class="row-title">Volcengine Secret Access Key</span></span><input id="translation_secret_key" type="password" autocomplete="new-password" maxlength="1024"></label>
+        </div>
+        <p class="group-note">Deixe as chaves vazias para manter as existentes. As credenciais ficam em um arquivo local separado, sem criptografia, fora do backup de preferências; nunca são entregues à página do WhatsApp. No Volcengine, ative a tradução de texto na região cn-north-1.</p>
+        <div class="add-row"><button id="translation_clear" type="button" class="secondary">Limpar credenciais</button><button id="translation_save" type="button">Salvar tradução</button></div>
+        <p id="translation_status" class="group-note" role="status" aria-live="polite"></p>
+      </section>
       <section class="group" id="sec-aparencia">
         <h2 class="group-title">Aparência</h2>
         <div class="boxed-list">
@@ -376,6 +395,7 @@
     <script src="dialog.js"></script>
     <script src="hotkey.js"></script>
     <script src="main.js"></script>
+    <script src="translation.js"></script>
     <script src="panel.js"></script>
     <script src="notes.js"></script>
     <script src="updates.js"></script>

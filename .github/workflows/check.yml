@@ -100,3 +100,6 @@ jobs:
 
       - name: Profile picker helper tests
         run: node settings-ui/profiles.test.mjs
+
+      - name: conversation translation helpers and settings credentials
+        run: node --test src-tauri/resources/translation.test.mjs settings-ui/translation.test.mjs

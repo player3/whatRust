@@ -18,6 +18,8 @@ const PAGE: &str = "https://web.whatsapp.com/";
 
 /// The commands the WhatsApp page's bridge.js needs.
 const PAGE_COMMANDS: &[&str] = &[
+    "translation_state",
+    "translate_message",
     "notify",
     "notification_icon",
     "set_unread",
@@ -31,6 +33,8 @@ const PAGE_COMMANDS: &[&str] = &[
 ];
 /// Commands only the local settings window may use.
 const SETTINGS_COMMANDS: &[&str] = &[
+    "get_translation_settings",
+    "set_translation_settings",
     "get_settings",
     "set_settings",
     "pick_download_dir",

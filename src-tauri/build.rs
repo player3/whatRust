@@ -33,6 +33,10 @@ fn main() {
             "paste_clipboard",
             // settings window
             "get_settings",
+            "get_translation_settings",
+            "set_translation_settings",
+            "translation_state",
+            "translate_message",
             "set_settings",
             "restart_app",
             "export_backup",

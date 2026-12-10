@@ -27,6 +27,7 @@ argon2 = { version = "0.5.3", features = ["std"] }  # Argon2id password hashing 
 ureq = { version = "3", default-features = false, features = ["rustls", "socks-proxy"] }
 semver = "1"
 sha2 = "0.10"
+hmac = "0.12"
 # Local time of day for Do Not Disturb; already in the tree (clock feature), no new crates.
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 

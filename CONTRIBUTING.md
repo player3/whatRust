@@ -92,3 +92,5 @@ The interface is in Portuguese (the source strings) and English. To add a langua
 ## License
 
 By contributing you agree that your contribution is licensed under the project's [MIT License](LICENSE).
+
+Conversation translation setup, privacy, and additional tests: [docs/translation.md](docs/translation.md).

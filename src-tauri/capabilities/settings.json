@@ -44,7 +44,9 @@
     "allow-test-notification",
     "allow-set-activity-recording",
     "allow-clear-activity-log",
-    "allow-open-notification-settings"
+    "allow-open-notification-settings",
+    "allow-get-translation-settings",
+    "allow-set-translation-settings"
   ],
   "webviews": [
     "settings"

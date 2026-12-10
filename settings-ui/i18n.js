@@ -11,6 +11,27 @@
 // settings page switches it live with I18n.setLang().
 (function (root) {
   var EN = {
+    "Tradução": "Translation",
+    "Traduza mensagens recebidas e revise traduções antes de enviar. Somente o texto escolhido é enviado ao provedor ao clicar em traduzir; podem existir custos de API.": "Translate incoming messages and review translations before sending. Only the selected text is sent to the provider when you click translate; API charges may apply.",
+    "Ativar tradução de conversas": "Enable conversation translation",
+    "Motor de tradução": "Translation engine",
+    "Idioma das mensagens recebidas": "Incoming message language",
+    "Idioma para enviar": "Outgoing message language",
+    "A origem é detectada automaticamente. Use códigos como zh, en, ja, ko, es, fr ou de; a disponibilidade depende do provedor.": "The source language is detected automatically. Use codes such as zh, en, ja, ko, es, fr or de; availability depends on the provider.",
+    "Chave da API DeepL": "DeepL API key",
+    "Deixe as chaves vazias para manter as existentes. As credenciais ficam em um arquivo local separado, sem criptografia, fora do backup de preferências; nunca são entregues à página do WhatsApp. No Volcengine, ative a tradução de texto na região cn-north-1.": "Leave keys blank to keep existing credentials. Credentials are stored in a separate local file without encryption, excluded from preference backups and never exposed to the WhatsApp page. For Volcengine, activate text translation in cn-north-1.",
+    "Limpar credenciais": "Clear credentials",
+    "Salvar tradução": "Save translation",
+    "Credenciais configuradas.": "Credentials configured.",
+    "Configure as credenciais.": "Configure credentials.",
+    "As credenciais serão removidas ao salvar a tradução.": "Credentials will be removed when you save translation settings.",
+    "Tradução salva. Os controles aparecem na conversa em até cinco segundos.": "Translation saved. Chat controls appear within five seconds.",
+    "DeepL API Free": "DeepL API Free",
+    "DeepL API Pro": "DeepL API Pro",
+    "Volcengine / 火山翻译": "Volcengine / 火山翻译",
+    "Volcengine Access Key ID": "Volcengine Access Key ID",
+    "Volcengine Secret Access Key": "Volcengine Secret Access Key",
+
     // titles
     "whatRust — Configurações": "whatRust — Settings",
     "whatRust — Bloqueado": "whatRust — Locked",
