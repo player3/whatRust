@@ -21,17 +21,14 @@ concurrency:
 jobs:
   build:
     name: macOS (${{ matrix.arch }})
-    # Avoid the capacity-constrained macOS ARM64 hosted pool. Xcode on Intel
-    # supports both target architectures, including Apple Silicon cross-compilation.
-    runs-on: macos-15-intel
+    # Explicit ARM64 host; build only the Apple Silicon installer.
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: Apple-Silicon
             target: aarch64-apple-darwin
-          - arch: Intel
-            target: x86_64-apple-darwin
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
