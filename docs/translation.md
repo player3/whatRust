@@ -54,7 +54,7 @@ These builds do not include an Apple Developer signing identity or notarization 
 
 ### Finding the settings on macOS
 
-Use whatRust's own Settings window (from the macOS menu-bar/tray icon → Settings / Configurações), rather than WhatsApp Web's in-page settings. **Translation / Tradução** is between **Network / Rede** and **Shortcuts / Atalhos**. In a narrow window the sidebar shows icons; the translation icon is the language/translation symbol and its tooltip identifies it. You can widen the window to show labels. To open this settings window directly from Terminal:
+Use whatRust's own Settings window: the macOS application menu **whatRust → Settings…** (**Configurações…**) or **⌘,** opens it. The tray icon has a separate context menu, also with Settings. WhatsApp Web's in-page settings do not contain whatRust preferences. Older translation builds lack the application-menu entry; use the Terminal command below or the tray's context menu until you install the updated build. **Translation / Tradução** is between **Network / Rede** and **Shortcuts / Atalhos**. In a narrow window the sidebar shows icons; the translation icon is the language/translation symbol and its tooltip identifies it. You can widen the window to show labels. To open this settings window directly from Terminal:
 
 ```sh
 /Applications/whatRust.app/Contents/MacOS/whatrust --settings

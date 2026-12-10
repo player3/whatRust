@@ -192,6 +192,8 @@ pub fn refresh(app: &tauri::AppHandle) {
         let _ = w.set_title(&tr("whatRust — Configurações"));
     }
     crate::tray::rebuild_menu(app);
+    #[cfg(target_os = "macos")]
+    crate::app_menu::refresh(app);
     let total = app
         .try_state::<crate::accounts::UnreadMap>()
         .map(|m| crate::accounts::aggregate_unread(&crate::lock::guard(&m)))

@@ -2,6 +2,8 @@
 mod accent;
 mod accountphoto;
 mod accounts;
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+mod app_menu;
 mod appicon;
 mod applock;
 mod aumid;
@@ -312,6 +314,8 @@ pub fn run() {
             // Failure aborts startup before reading accounts or creating a view.
             applock::complete_pending_reset(handle).map_err(std::io::Error::other)?;
             i18n::set(i18n::Lang::from_code(&s.language));
+            #[cfg(target_os = "macos")]
+            app_menu::install(handle)?;
             if smoke_mode {
                 s.start_minimized = true;
                 settings::save(handle, &s)?;
