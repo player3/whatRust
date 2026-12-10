@@ -21,7 +21,9 @@ concurrency:
 jobs:
   build:
     name: macOS (${{ matrix.arch }})
-    runs-on: macos-latest
+    # Avoid the capacity-constrained macOS ARM64 hosted pool. Xcode on Intel
+    # supports both target architectures, including Apple Silicon cross-compilation.
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:

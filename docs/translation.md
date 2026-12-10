@@ -48,7 +48,7 @@ Real provider calls need your valid API credentials. Automated checks use fixtur
 
 ## macOS installers
 
-`.github/workflows/macos-installers.yml` automatically builds `.dmg` installers for Apple Silicon and Intel when app changes are pushed to `master` or `codex/**`. It can also be run manually from GitHub Actions. Download `whatRust-macOS-Apple-Silicon` or `whatRust-macOS-Intel` from the completed run's Artifacts section (14-day retention). Each artifact contains a DMG and `SHA256SUMS.txt`; the job verifies the disk image with `hdiutil verify` before upload. This workflow creates build artifacts without publishing a GitHub release.
+`.github/workflows/macos-installers.yml` automatically builds `.dmg` installers for Apple Silicon and Intel when app changes are pushed to `master` or `codex/**`. It can also be run manually from GitHub Actions. Download `whatRust-macOS-Apple-Silicon` or `whatRust-macOS-Intel` from the completed run's Artifacts section (14-day retention). Both architectures are built on the pinned `macos-15-intel` runner (Apple Silicon is cross-compiled with Xcode) to avoid the capacity-constrained ARM64 hosted queue. Each artifact contains a DMG and `SHA256SUMS.txt`; the job verifies the disk image with `hdiutil verify` before upload. This workflow creates build artifacts without publishing a GitHub release.
 
 These builds do not include an Apple Developer signing identity or notarization credentials. macOS may require you to allow opening an unsigned app in System Settings → Privacy & Security. For distribution with normal Gatekeeper trust, configure Apple signing/notarization credentials separately.
 
