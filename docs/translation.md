@@ -64,9 +64,11 @@ The settings window now opens at a wider default size; the sidebar can scroll in
 
 ## macOS typography
 
-WhatsApp account views use the macOS system font stack (`-apple-system`, BlinkMacSystemFont, system-ui), matching native San Francisco with system fallback for Chinese and emoji. Chat-list names use semibold (600), while preview text keeps its normal weight. The site's font tokens are overridden without replacing code/monospace runs or icon fonts; dynamic chat rows inherit the same CSS. The injected override runs only on macOS and only at the WhatsApp Web origin. Settings and the lock screen also prioritize the system font stack. Translation previews already use system-ui. Font sizes, zoom and chat layout are retained.
+WhatsApp account views use the macOS system font stack (`-apple-system`, BlinkMacSystemFont, system-ui), with system fallback for Chinese and emoji. The chat list uses 14 px semibold names, 13 px previews, and 12 px timestamps at default zoom. The message pane keeps its own text sizing. The site's font tokens are overridden without replacing code/monospace runs or icon fonts; dynamic chat rows inherit the same CSS. Settings and the lock screen also prioritize the system font stack.
 
-Optional browser regression: `node tests/native-font-browser.cjs`. This checks CSS behavior and preservation of code/icons/emphasis; visual San Francisco rendering still needs validation on macOS.
+In a wide window, the chat list starts at 360 px. Drag the divider to change its width, double-click to reset, or focus it and use the arrow keys. The app remembers your chosen width. Narrow windows keep WhatsApp's responsive layout.
+
+Optional browser regression: `node tests/native-font-browser.cjs`. It checks scoped typography and sidebar resizing.
 
 ### Chat history translation control not visible
 
