@@ -61,28 +61,58 @@
       status.textContent = L("Review the translation. Nothing is sent automatically.", "Revise a tradução. Nada é enviado automaticamente.");
     }).catch((e) => { status.textContent = String(e); });
   }
+  const quoted = '[data-testid="quoted-message"], [data-testid="quoted-message-text"], [data-testid="quoted-msg"], blockquote';
+  function readMessageText(content) {
+    const copy = content.cloneNode(true);
+    copy.querySelectorAll('[data-wr-translation], ' + quoted).forEach((node) => node.remove());
+    copy.querySelectorAll('br').forEach((node) => node.replaceWith(document.createTextNode('\n')));
+    copy.querySelectorAll('img[alt]').forEach((node) => node.replaceWith(document.createTextNode(node.alt)));
+    return normalize(copy.textContent);
+  }
+  function incomingMessages(main) {
+    const frames = new Map();
+    for (const candidate of main.querySelectorAll('.message-in, [data-id^="false_"]')) {
+      if (candidate.closest('.message-out, [data-id^="true_"], ' + quoted)) continue;
+      // WhatsApp variants put the direction class on a parent or child of
+      // the message-id element. Use a single frame to avoid duplicate buttons.
+      const nested = Array.from(candidate.querySelectorAll('[data-id^="false_"]')).find((node) => !node.closest(quoted));
+      const frame = candidate.closest('[data-id^="false_"]') || nested || candidate;
+      if (frames.has(frame)) continue;
+      const candidates = Array.from(frame.querySelectorAll('.copyable-text[data-pre-plain-text], .selectable-text, [data-testid="msg-text"]'))
+        .filter((node) => !node.closest(quoted) && !node.closest('[data-wr-translation]'));
+      // Prefer the complete message body over an individual nested text span.
+      const body = candidates.find((node) => node.matches('.copyable-text[data-pre-plain-text]'));
+      const outer = candidates.filter((node) => !candidates.some((parent) => parent !== node && parent.contains(node)));
+      const content = body || outer.at(-1);
+      if (content) frames.set(frame, { frame, content });
+    }
+    return Array.from(frames.values()).slice(-150);
+  }
   function scan() {
     if (!prefs.enabled) return;
     const main = document.querySelector("#main"); if (!main) return;
-    for (const message of Array.from(main.querySelectorAll(".message-in")).slice(-150)) {
-      const content = Array.from(message.querySelectorAll(".selectable-text.copyable-text, .selectable-text")).at(-1);
-      const text = normalize(content?.textContent); if (!valid(text)) continue;
+    for (const { frame: message, content } of incomingMessages(main)) {
+      const text = readMessageText(content); if (!valid(text)) continue;
       const existing = message.querySelector('[data-wr-translation="incoming"]');
-      if (existing && existing.__sourceText === text) continue;
+      if (existing && existing.__sourceText === text && existing.__sourceNode === content) continue;
       if (existing) existing.remove();
-      const host = document.createElement("div"); host.dataset.wrTranslation = "incoming"; host.__sourceText = text;
+      const host = document.createElement("div"); host.dataset.wrTranslation = "incoming"; host.__sourceText = text; host.__sourceNode = content;
+      host.style.cssText = "display:block;clear:both;max-width:100%;padding:2px 0";
       const result = document.createElement("div"); result.style.cssText = "white-space:pre-wrap;font-size:13px;padding:4px 8px;border-left:2px solid #00a884"; result.setAttribute("role", "status");
       const translate = button(L("Translate", "Traduzir") + " → " + prefs.incoming_target, async (b) => {
-        if (normalize(content.textContent) !== text) { host.remove(); scan(); return; }
+        if (!content.isConnected || readMessageText(content) !== text) { host.remove(); scan(); return; }
         b.disabled = true; result.textContent = L("Translating…", "Traduzindo…");
         try {
           const target = prefs.incoming_target;
           const output = await invoke("translate_message", { text, direction: "incoming" });
-          if (host.isConnected && normalize(content.textContent) === text && prefs.enabled && target === prefs.incoming_target) result.textContent = output;
+          if (host.isConnected && content.isConnected && readMessageText(content) === text && prefs.enabled && target === prefs.incoming_target) result.textContent = output;
         } catch (e) { if (host.isConnected) result.textContent = String(e); }
         finally { b.disabled = false; }
       });
-      host.append(translate, result); message.append(host);
+      host.append(translate, result);
+      // Stay beside the message body, rather than the outer flex row where
+      // WhatsApp can clip or position an extra child outside the bubble.
+      content.insertAdjacentElement("afterend", host);
     }
     const footer = main.querySelector("footer");
     if (footer && !footer.querySelector('[data-wr-translation="outgoing"]')) {
@@ -100,7 +130,7 @@
     } catch (_) { prefs = { enabled: false }; document.querySelectorAll("[data-wr-translation]").forEach((el) => el.remove()); }
   }
   function start() {
-    new MutationObserver(() => { if (!timer && prefs.enabled) timer = setTimeout(() => { timer = null; scan(); }, 200); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(() => { if (!timer && prefs.enabled) timer = setTimeout(() => { timer = null; scan(); }, 200); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "data-id", "data-pre-plain-text"] });
     refresh(); setInterval(refresh, 5000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true }); else start();

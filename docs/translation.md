@@ -67,3 +67,9 @@ The settings window now opens at a wider default size; the sidebar can scroll in
 WhatsApp account views use the macOS system font stack (`-apple-system`, BlinkMacSystemFont, system-ui), matching native San Francisco with system fallback for Chinese and emoji. Chat-list names use semibold (600), while preview text keeps its normal weight. The site's font tokens are overridden without replacing code/monospace runs or icon fonts; dynamic chat rows inherit the same CSS. The injected override runs only on macOS and only at the WhatsApp Web origin. Settings and the lock screen also prioritize the system font stack. Translation previews already use system-ui. Font sizes, zoom and chat layout are retained.
 
 Optional browser regression: `node tests/native-font-browser.cjs`. This checks CSS behavior and preservation of code/icons/emphasis; visual San Francisco rendering still needs validation on macOS.
+
+### Incoming translation control not visible
+
+Open a specific conversation and look below a **received text message** for **Translate → target language**. This is not an item in WhatsApp's context menu or the conversation list. The **Translate draft** button beside the composer confirms that the translation module is enabled; if that appears but received-message controls do not, there may be an adapter/layout mismatch rather than an API-key problem. Keys are used only after clicking a translation control.
+
+The incoming adapter supports the legacy `.message-in` container and explicit received-message ids (`data-id="false_…"`), including nested containers and alternative text-body markup. It excludes outgoing messages, quoted text and system notices, preserves line breaks/emoji and rebinds after message edits. Controls are mounted beside the text body to reduce clipping by the outer message row. Optional regression: `node tests/translation-message-layouts.cjs`.
