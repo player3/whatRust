@@ -14,8 +14,8 @@ DeepL subscriptions for the website translator are distinct from API subscriptio
 
 ## Receiving and composing
 
-- Incoming messages: click **Translate → language** below a text message in the open chat. The original remains above the translation. The last 150 rendered incoming message elements are eligible; scrolling makes other rendered messages available. Media, voice recordings and history outside the rendered chat are not translated.
-- Outgoing messages: write a draft, click **Translate draft → language**, edit the preview if needed, then select **Use in composer**. Review the result and send using WhatsApp's normal Send control. Translation never presses Send. **Copy translation** is available when the embedded editor refuses insertion.
+- Chat history: hover over a received or sent text message to reveal **Translate → language**. Keyboard focus also reveals the button. Both use the incoming translation language for reading. Scroll up to load older messages. The original remains above the translation. Media and voice recordings are not translated.
+- Outgoing messages: write a draft to reveal the compact translation button above the composer. You can edit the preview, expand **Original draft** to compare, or press Escape to close it. **Use in composer** replaces the draft for you to review and send yourself. **Copy translation** is also available.
 - Changing chats or editing the original draft while a request is pending prevents applying its stale result. Provider errors, timeouts and quota failures leave the original message/draft intact. Requests are limited to 5,000 Unicode characters and four concurrent requests per app process, with a 25-second deadline.
 - Translation is manual, in both directions. Enabling it does not automatically upload incoming messages or drafts. The selected text is disclosed to the chosen external provider when you click Translate and may incur API charges. There is no persistent translation cache.
 
@@ -68,8 +68,8 @@ WhatsApp account views use the macOS system font stack (`-apple-system`, BlinkMa
 
 Optional browser regression: `node tests/native-font-browser.cjs`. This checks CSS behavior and preservation of code/icons/emphasis; visual San Francisco rendering still needs validation on macOS.
 
-### Incoming translation control not visible
+### Chat history translation control not visible
 
-Open a specific conversation and look below a **received text message** for **Translate → target language**. This is not an item in WhatsApp's context menu or the conversation list. The **Translate draft** button beside the composer confirms that the translation module is enabled; if that appears but received-message controls do not, there may be an adapter/layout mismatch rather than an API-key problem. Keys are used only after clicking a translation control.
+Open a specific conversation and hover over a **received or sent text message** to see **Translate → target language**. This is not an item in WhatsApp's context menu or the conversation list. The **Translate draft** button appears above the composer after entering a draft. Keys are used only after clicking a translation control.
 
-The incoming adapter supports the legacy `.message-in` container and explicit received-message ids (`data-id="false_…"`), including nested containers and alternative text-body markup. It excludes outgoing messages, quoted text and system notices, preserves line breaks/emoji and rebinds after message edits. Controls are mounted beside the text body to reduce clipping by the outer message row. Optional regression: `node tests/translation-message-layouts.cjs`.
+The history adapter recognizes message containers directly, including group layouts without direction classes or prefixed IDs. It also supports legacy layouts, excludes quoted text, timestamps and system notices, preserves line breaks and emoji, and updates controls after message edits. Optional regression: `node tests/translation-message-layouts.cjs`.
